@@ -75,6 +75,21 @@ const $=s=>document.querySelector(s);
 })();
 
 (function(){
+  const stage=$('#cakeStage'),button=$('#cutCake'),message=$('#cutMsg');
+  button.addEventListener('click',()=>{
+    stage.classList.add('is-cut');
+    button.disabled=true;
+    message.textContent='The cake is cut! Enjoy a slice 🎂';
+    const bounds=stage.getBoundingClientRect();
+    if(typeof confetti==='function')confetti({particleCount:80,spread:75,origin:{x:(bounds.left+bounds.width/2)/innerWidth,y:(bounds.top+bounds.height/2)/innerHeight},colors:['#ffd27a','#ff7eb6','#7fe7ff','#ffffff']});
+    setTimeout(()=>{
+      stage.classList.remove('is-cut');
+      button.disabled=false;
+    },2200);
+  });
+})();
+
+(function(){
   const cols=['#ffd27a','#ff7eb6','#7fe7ff','#ffffff'];
   const boom=()=>{if(typeof confetti==='function')confetti({particleCount:200,spread:120,origin:{y:.17},colors:cols});};
   if(document.readyState==='complete')boom();else addEventListener('load',boom);

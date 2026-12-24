@@ -63,13 +63,49 @@ svg {
 .sky {
     inset: 0;
     z-index: -6;
-    background: linear-gradient(180deg, #070b2b 0%, #231a63 32%, #7b2f9a 60%, #e8588f 82%, #ffb37a 100%);
-    animation: dusk 24s ease-in-out infinite alternate
+    background: linear-gradient(180deg, #070b2b 0%, #231a63 32%, #7b2f9a 60%, #e8588f 82%, #ffb37a 100%)
 }
 
-@keyframes dusk {
+.sky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 14% 38%, rgba(255, 126, 182, .2), transparent 34%), radial-gradient(ellipse at 84% 31%, rgba(127, 231, 255, .17), transparent 32%), radial-gradient(ellipse at 52% 88%, rgba(255, 210, 122, .18), transparent 36%);
+    filter: blur(22px);
+    opacity: .75;
+    animation: aurora-glow 22s ease-in-out infinite alternate
+}
+
+.sky::after {
+    content: "";
+    position: absolute;
+    inset: -10%;
+    background: linear-gradient(115deg, transparent 25%, rgba(108, 255, 218, .04) 42%, rgba(127, 231, 255, .13) 50%, rgba(255, 126, 182, .12) 60%, transparent 76%);
+    filter: blur(34px);
+    opacity: .7;
+    transform: translate3d(-5%, 2%, 0) rotate(-8deg);
+    animation: aurora-wave 30s ease-in-out infinite alternate
+}
+
+@keyframes aurora-glow {
+    from {
+        transform: translate3d(-3%, 1%, 0) scale(.96);
+        opacity: .65
+    }
+
     to {
-        filter: hue-rotate(-28deg) saturate(1.15)
+        transform: translate3d(3%, -2%, 0) scale(1.08);
+        opacity: .95
+    }
+}
+
+@keyframes aurora-wave {
+    from {
+        transform: translate3d(-6%, 2%, 0) rotate(-8deg)
+    }
+
+    to {
+        transform: translate3d(6%, -2%, 0) rotate(5deg)
     }
 }
 
@@ -1003,7 +1039,9 @@ main {
 @media (prefers-reduced-motion:reduce) {
 
     .heart,
-    .heart-arrow {
+    .heart-arrow,
+    .sky::before,
+    .sky::after {
         animation: none
     }
 

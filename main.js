@@ -39,6 +39,13 @@ const $=s=>document.querySelector(s);
 (function(){
   const cards=[...document.querySelectorAll('.polaroid')],n=cards.length,stack=$('#stack'),count=$('#count');
   let idx=0;
+  cards.forEach(c=>{
+    const video=c.querySelector('video');
+    if(video)video.addEventListener('click',()=>{
+      if(video.paused)video.play().catch(error=>console.error('Unable to play gallery video:',error));
+      else video.pause();
+    });
+  });
   function render(){
     cards.forEach((c,i)=>{
       let o=((i-idx)%n+n)%n;if(o>n/2)o-=n;

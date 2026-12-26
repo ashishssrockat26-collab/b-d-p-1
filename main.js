@@ -38,11 +38,16 @@ const $=s=>document.querySelector(s);
 
 (function(){
   const cards=[...document.querySelectorAll('.polaroid')],n=cards.length,stack=$('#stack'),count=$('#count');
-  let idx=0,timer;
+  let idx=0;
   function render(){
     cards.forEach((c,i)=>{
       let o=((i-idx)%n+n)%n;if(o>n/2)o-=n;
       const a=Math.abs(o);
+      const video=c.querySelector('video');
+      if(video){
+        if(o===0)video.play().catch(error=>console.error('Unable to autoplay gallery video:',error));
+        else video.pause();
+      }
       c.style.zIndex=10-a;
       c.style.opacity=a>1?0:1;
       c.style.pointerEvents=a>1?'none':'auto';
@@ -53,7 +58,7 @@ const $=s=>document.querySelector(s);
     count.textContent=`${idx+1} / ${n}`;
   }
   const go=d=>{idx=((idx+d)%n+n)%n;render();};
-  const user=d=>{go(d);clearInterval(timer);timer=setInterval(()=>go(1),5500);};
+  const user=d=>go(d);
   $('#nextImg').onclick=()=>user(1);
   $('#prevImg').onclick=()=>user(-1);
   addEventListener('keydown',e=>{if(e.key==='ArrowRight')user(1);if(e.key==='ArrowLeft')user(-1);});
@@ -62,10 +67,10 @@ const $=s=>document.querySelector(s);
   stack.addEventListener('pointerup',e=>{
     if(sx===null)return;const d=e.clientX-sx;sx=null;
     if(Math.abs(d)>40)user(d<0?1:-1);
-    else{const o=target?+target.dataset.o:0;user(o||1);}
+    else if(!e.target.closest('video')){const o=target?+target.dataset.o:0;user(o||1);}
   });
   stack.addEventListener('pointercancel',()=>sx=null);
-  render();timer=setInterval(()=>go(1),5500);
+  render();
 })();
 
 (function(){

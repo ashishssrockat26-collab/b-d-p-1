@@ -233,12 +233,12 @@ main,
 .portrait img {
     position: relative;
     z-index: 1;
-    width: 61%;
+    width: 90%;
     display: block;
     transform: translateZ(60px);
     filter: drop-shadow(0 22px 22px rgba(20, 0, 50, .6));
     animation: bob 4s ease-in-out infinite;
-    left: 30%;
+    right: 100px;
 }
 
 @keyframes bob {
